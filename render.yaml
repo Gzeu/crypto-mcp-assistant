@@ -1,0 +1,66 @@
+services:
+  - type: web
+    name: crypto-mcp-assistant
+    env: python
+    plan: free
+    region: frankfurt
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+    startCommand: python src/api/main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 10000
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: false
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_SECRET_KEY
+        sync: false
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://crypto-mcp-assistant-web.onrender.com,https://localhost:3000
+    disk:
+      name: crypto-storage
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+
+  - type: static_site
+    name: crypto-mcp-assistant-web
+    buildCommand: |
+      cd web
+      npm ci
+      npm run build
+    publishPath: ./web/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://crypto-mcp-assistant.onrender.com
+      - key: VITE_WS_URL
+        value: wss://crypto-mcp-assistant.onrender.com
+
+databases:
+  - name: crypto-postgresql
+    databaseName: crypto_mcp
+    user: crypto_user
+    plan: free
+    region: frankfurt
