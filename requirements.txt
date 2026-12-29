@@ -77,7 +77,7 @@ bcrypt==4.1.1
 rich==13.7.0
 click==8.1.7
 tqdm==4.66.1
-schedule==1.2.0
+schedule==1.2.2
 python-crontab==3.0.0
 dateutil==2.8.2
 pytz==2023.3
