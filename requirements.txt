@@ -8,7 +8,7 @@ langchain-community==0.0.10
 groq==0.4.1
 
 # MCP dependencies
-mcp==0.1.0
+mcp==2.3.0
 mcp-use==0.1.0
 
 # Crypto & Trading
