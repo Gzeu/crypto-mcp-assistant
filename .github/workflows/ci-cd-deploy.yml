@@ -19,7 +19,7 @@ jobs:
   # 🧡 Code Quality & Linting
   lint:
     name: 🧡 Code Quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ['3.9', '3.10', '3.11', '3.12']
@@ -59,7 +59,7 @@ jobs:
   # 🧪 Testing Suite
   test:
     name: 🧪 Test Suite
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     strategy:
       matrix:
@@ -131,7 +131,7 @@ jobs:
   # 🔒 Security & Vulnerability Scanning
   security:
     name: 🔒 Security Scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: lint
     
     steps:
@@ -164,7 +164,7 @@ jobs:
   # 📦 Build & Package
   build:
     name: 📦 Build Package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [test, security]
     
     steps:
@@ -201,7 +201,7 @@ jobs:
   # 🐳 Docker Build & Push
   docker:
     name: 🐳 Docker Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     permissions:
       contents: read
@@ -248,7 +248,7 @@ jobs:
   # 🌐 Deploy to Render (Free Tier)
   deploy-render:
     name: 🌐 Deploy to Render
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [docker]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     environment: production
@@ -270,7 +270,7 @@ jobs:
   # 🎯 Deploy to Railway (Alternative)
   deploy-railway:
     name: 🎯 Deploy to Railway
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [docker]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     environment: staging
@@ -288,7 +288,7 @@ jobs:
   # 📊 Performance & Load Testing
   performance:
     name: 📊 Performance Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: deploy-render
     if: github.ref == 'refs/heads/main'
     
@@ -322,7 +322,7 @@ jobs:
   # 📱 Notifications & Reporting
   notify:
     name: 📱 Notify Results
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [test, security, build, docker, deploy-render, performance]
     if: always()
     
